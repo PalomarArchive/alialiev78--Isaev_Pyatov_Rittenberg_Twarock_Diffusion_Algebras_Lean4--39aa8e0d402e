@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiffusionAlgebras.Triangle.commutator_identity_A5",
+    "DiffusionAlgebras.Parameters.orderedWords_span_top",
+    "DiffusionAlgebras.Parameters.orderedWords_linearIndependent_iff_diamond",
+    "DiffusionAlgebras.Parameters.orderedWords_linearIndependent_iff_constructionFamilies",
+    "DiffusionAlgebras.Parameters.construction_and_blending_of_pbw",
+    "DiffusionAlgebras.Parameters.blendBlocks_pbw_iff",
+    "DiffusionAlgebras.SquareParameters.quantumLieB1_pbw",
+    "DiffusionAlgebras.SquareParameters.quantumLieB2_pbw",
+    "DiffusionAlgebras.AppendixB.interiorSource_counterexample_to_displayed_list"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,187 @@
+version: "v0.4"
+
+project:
+  name: Diffusion algebras and their construction
+  description: >-
+    Lean 4 formalization of diffusion algebras in the papers of Isaev, Pyatov,
+    and Rittenberg and of Pyatov and Twarock. For nonzero forward rates it
+    proves an ordered PBW basis criterion, classifies the rate tables over
+    characteristic-zero fields, and reconstructs the presentations from
+    their canonical blocks. The development also covers matrix-product
+    stationary balance, both PBW extensions with a quadratic correction in
+    Section 5, and the four-generator examples in Appendix B.
+  authors: [Ali Aliev]
+  responsible_maintainers: [Ali Aliev]
+  license: MIT
+
+classification:
+  arxiv: [math.RA, cond-mat.stat-mech]
+  msc2020: ["16S15", "16S37", "60J27"]
+
+sources:
+  - title: Diffusion algebras
+    authors: [A. P. Isaev, P. N. Pyatov, V. Rittenberg]
+    type: paper
+    id: "arXiv:cond-mat/0103603v2"
+    location: https://arxiv.org/abs/cond-mat/0103603v2
+    relationship: adapts
+    note: >-
+      Journal of Physics A 34 (2001), 5815–5834, DOI 10.1088/0305-4470/34/29/306.
+      Equation numbers refer to the pinned arXiv version. The development
+      includes corrections to two displayed identities and checks the scope
+      of the Appendix B list.
+  - title: Construction of Diffusion Algebras
+    authors: [P. N. Pyatov, R. Twarock]
+    type: paper
+    id: "arXiv:math/0202068v1"
+    location: https://arxiv.org/abs/math/0202068v1
+    relationship: formalizes
+    note: >-
+      Journal of Mathematical Physics 43 (2002), 3268–3279, DOI 10.1063/1.1473220.
+      This paper gives the canonical decomposition, classification, and
+      blending results.
+
+status:
+  scope: >-
+    The proofs cover the quadratic-linear quotient presentation and the
+    equivalence between the six cubic Diamond equations and an ordered PBW
+    basis on any finite ordered alphabet over a field, with every forward
+    rate nonzero. The classification of the five construction families uses
+    characteristic zero. Canonical block restrictions remain classified and
+    reconstruct the original rate table under blending. The two Section 5
+    presentations use nonzero forward rates and arbitrary square
+    coefficients. The stochastic development treats stationary balance on
+    the ring and open chain. Probability normalization assumes
+    nonnegative weights and a positive partition sum. Equality of the
+    normalized ring probabilities assumes irreducibility. The Appendix B
+    comparison concerns rate tables with distinguished ordered generators.
+    The source discusses compatible boundary data, non-PBW examples, and a
+    general connection with quantum Lie or reaction-diffusion algebras as
+    open questions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex in ChatGPT Work
+      tool_setup: Lean 4, Lake, pinned Mathlib, and local proof and axiom checks
+  notes: >-
+    The maintainer supplied the sources and directed the scope. OpenAI Codex
+    agents developed the Lean formalization and checked the correspondence
+    with the cited statements. Elapsed effort and spend were not tracked.
+
+fidelity:
+  divergences: >-
+    In (2.4) the coefficient of the first generator contains the factor
+    x_beta x_gamma, as in (2.8). The third quadratic monomial in the
+    parentheses in (A.5) is x_2 g_10 D_1 D_0. A rational PBW example refutes
+    the printed (A.5) before the specialization (A.2). The type D relation
+    uses the reverse product in the term with the reverse rate, as in
+    (1.11). In (4.4) the conditions include every inactive index between the
+    active indices. The vanishing trace statement after (3.17) concerns
+    words containing both the shifted generator and an inactive generator,
+    under forward-positive and reverse-nonnegative mixed rates with a common
+    nonzero offset. In (34) of Pyatov and Twarock, forward nonvanishing
+    applies to g_r - Lambda_a for r < i and to g_r for i < r. The blending
+    theorem uses the compatible orders in the 2002 paper, including the
+    placements of reciprocal type B blocks discussed after (37). In Appendix
+    B the eighteen numbered families satisfy the Diamond checks and have
+    admissible stochastic representatives. The table with all forward rates
+    one, all reverse rates zero, and linear
+    coefficients (0, 1, 0, 0) satisfies the stochastic rate requirements and
+    has an ordered PBW basis. This same table is absent from the displayed
+    families after admissible relabeling, reflection, and specialization of
+    the displayed source coefficients to zero. The comparison is of the
+    presentations by their defining rate tables.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    The source correspondence was assessed against the pinned preprints.
+    The Lean development was built and audited for axiom dependencies.
+    The sorry counts refer to the substantive development and the Solution.
+    Challenge contains the deliberate Comparator statement placeholders.
+
+alignment:
+  namespace: DiffusionAlgebras
+  statements:
+    - source: "Isaev–Pyatov–Rittenberg, §2, (2.5)–(2.10)"
+      lean: DiffusionAlgebras.Parameters.orderedWords_linearIndependent_iff_diamond
+      module: DiffusionAlgebras.DiamondPBW
+      status: proved
+      note: >-
+        When the forward rates are nonzero, the decreasing words are linearly
+        independent in the presented algebra exactly when the six equations
+        hold for every ordered triple.
+    - source: "Isaev–Pyatov–Rittenberg, §2, (2.2)–(2.3)"
+      lean: DiffusionAlgebras.Parameters.orderedWords_span_top
+      module: DiffusionAlgebras.Presentation
+      status: proved
+      note: >-
+        The decreasing words span the presented algebra whenever the forward
+        rates are nonzero. Together with the independence criterion, this
+        certifies the ordered PBW basis.
+    - source: "Pyatov–Twarock, Theorem 3.5"
+      lean: DiffusionAlgebras.Parameters.orderedWords_linearIndependent_iff_constructionFamilies
+      module: DiffusionAlgebras.ConstructionClassification
+      status: proved
+      note: >-
+        A forward-nonzero rate table over a characteristic-zero field gives
+        the ordered PBW basis exactly when it belongs to one of the five
+        construction families in canonical signed-rate coordinates.
+    - source: "Pyatov–Twarock, Theorems 3.5 and 3.6"
+      lean: DiffusionAlgebras.Parameters.construction_and_blending_of_pbw
+      module: DiffusionAlgebras.ConstructionClassification
+      status: proved
+      note: >-
+        The same PBW presentation and its canonical inactive block
+        restrictions satisfy the classification. The inactive part of each
+        restriction is connected, and the blend of these restrictions
+        recovers the original table.
+    - source: "Pyatov–Twarock, §3.4 and (38)"
+      lean: DiffusionAlgebras.Parameters.blendBlocks_pbw_iff
+      module: Solution
+      status: proved
+      note: >-
+        With matching active cores and nonzero forward rates within and
+        across the blocks, the ordered words of the blended presentation
+        form a basis exactly when each supplied block satisfies its local
+        Diamond equations.
+    - source: "Isaev–Pyatov–Rittenberg, §5, (5.1)"
+      lean: DiffusionAlgebras.SquareParameters.quantumLieB1_pbw
+      module: Solution
+      status: proved
+      note: >-
+        The ordered words are linearly independent and span the algebra
+        presented by (5.1), for arbitrary square coefficient w and the
+        nonzero forward rates g and g_beta.
+    - source: "Isaev–Pyatov–Rittenberg, §5, (5.2)"
+      lean: DiffusionAlgebras.SquareParameters.quantumLieB2_pbw
+      module: Solution
+      status: proved
+      note: >-
+        The ordered words are linearly independent and span the algebra
+        presented by (5.2), for arbitrary square coefficient w and the
+        three nonzero forward rates.
+    - source: "Isaev–Pyatov–Rittenberg, Appendix A, (A.5)"
+      lean: DiffusionAlgebras.Triangle.commutator_identity_A5
+      module: DiffusionAlgebras.MatrixProductStates
+      status: corrected
+      note: >-
+        For a triple with nonzero forward rates whose generators satisfy
+        (A.1), the commutator expression vanishes with the third quadratic
+        monomial x_2 g_10 D_1 D_0.
+    - source: "Isaev–Pyatov–Rittenberg, Appendix B"
+      lean: DiffusionAlgebras.AppendixB.interiorSource_counterexample_to_displayed_list
+      module: Solution
+      status: counterexample
+      note: >-
+        One explicit table is stochastic, has a PBW basis, and is distinct
+        from the displayed rate presentations up to admissible relabeling,
+        reflection, and specialization that sets displayed source
+        coefficients to zero.
+
+acknowledgements: Lean, Mathlib, and the authors of the cited papers.
